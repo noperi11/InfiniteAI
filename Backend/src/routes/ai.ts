@@ -20,6 +20,14 @@ router.use(
   })
 );
 
+// --- FIX: handle preflight request ---
+router.options("*", (req, res) => {
+  res.header("Access-Control-Allow-Origin", req.headers.origin || "*");
+  res.header("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type");
+  return res.sendStatus(200);
+});
+
 // --- URL internal N8N ---
 const INTERNAL_WEBHOOK_URL =
   "https://n8n-senopati39.deployaja.id/webhook/286614a9-a01b-4ef4-9cbe-5055c1efb290/chat";
@@ -30,35 +38,26 @@ router.post("/chat", async (req: Request, res: Response) => {
     const { message } = req.body;
     let { sessionId } = req.body;
 
-    // validation
     if (!message || typeof message !== "string") {
       return res.status(400).json({ error: "Message is required" });
     }
 
-    // generate new session ID if missing
     if (!sessionId) {
       sessionId = randomUUID();
     }
 
-    // payload ke n8n
     const payload = {
       sessionId,
       action: "sendMessage",
       chatInput: message,
     };
 
-    // 🔥 Kirim ke internal AI (n8n)
     try {
       const internalRes = await axios.post(INTERNAL_WEBHOOK_URL, payload);
-const data = internalRes.data as any;
+      const data = internalRes.data as any;
 
-      // mendukung berbagai format output dari n8n
-
-const output =
-  data.output ||
-  data.reply ||
-  data.message ||
-  "No response";
+      const output =
+        data.output || data.reply || data.message || "No response";
 
       return res.json({ sessionId, output });
     } catch (err) {
