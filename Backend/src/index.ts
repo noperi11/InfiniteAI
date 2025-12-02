@@ -13,7 +13,7 @@ app.use(express.json({ limit: "2mb" }));
 app.use(
   cors({
     origin: [
-      "https://cheerful-sundae-baa713.netlify.app",
+      "https://jade-twilight-7c1243.netlify.app",
       "http://localhost:5173",
     ],
     methods: ["GET", "POST", "OPTIONS"],
