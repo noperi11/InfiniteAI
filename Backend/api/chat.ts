@@ -9,7 +9,7 @@ app.use(express.json({ limit: "2mb" }));
 app.use(
   cors({
     origin: [
-      "https://jade-twilight-7c1243.netlify.app",
+      "https://harmonious-klepon-298c18.netlify.app",
       "http://localhost:5173"
     ],
     methods: ["GET", "POST", "OPTIONS"],
@@ -30,4 +30,5 @@ app.use("/", aiRouter);
 
 // 🚀 WAJIB: Ekspor sebagai handler serverless, bukan listen()
 export default app;
+
 
