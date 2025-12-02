@@ -32,6 +32,3 @@ app.options("*", (req, res) => {
 
 // Routes
 app.use("", aiRouter);
-
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
