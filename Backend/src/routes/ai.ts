@@ -12,7 +12,7 @@ const router = express.Router();
 router.use(
   cors({
     origin: [
-      "https://jade-twilight-7c1243.netlify.app",
+      "https://harmonious-klepon-298c18.netlify.app",
       "http://localhost:5173",
     ],
     methods: ["GET", "POST", "OPTIONS"],
